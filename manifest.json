@@ -1,0 +1,208 @@
+{
+  "dataset": "ProofNetVerif valid",
+  "protocol_sha256": "0c18f2199c98cc83193cda9cbcd5a7d66fe76900c92c6b8d68df73745f73b957",
+  "source_frame_sha256": "e4154dd7dc85041aa874f94d948d7a4d31aa1bc5c6970a8e542cd538fddddc7a",
+  "all_inputs_elaborated": false,
+  "pairs": [
+    {
+      "row": 1,
+      "exercise": "Rudin|exercise_4_5a",
+      "gold": "faithful",
+      "english": "If $f$ is a real continuous function defined on a closed set $E \\subset \\mathbb{R}$, prove that there exist continuous real functions $g$ on $\\mathbb{R}$ such that $g(x)=f(x)$ for all $x \\in E$.",
+      "header": "import Mathlib\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators",
+      "R": "theorem exercise_4_5a (f : ℝ → ℝ) (E : Set ℝ) (h₁ : IsClosed E) (h₂ : ContinuousOn f E) : ∃ (g : ℝ → ℝ), Continuous g ∧ ∀ x ∈ E, f x = g x",
+      "C": "theorem dummy {E : Set ℝ} (hE : IsClosed E) {f : ℝ → ℝ} (hf : ContinuousOn f E) : ∃ g : ℝ → ℝ, Continuous g ∧ ∀ x ∈ E, g x = f x",
+      "id": "V0001"
+    },
+    {
+      "row": 3,
+      "exercise": "Ireland-Rosen|exercise_3_5",
+      "gold": "faithful",
+      "english": "Show that the equation $7 x^{3}+2=y^{3}$ has no solution in integers.",
+      "header": "import Mathlib\nopen Real\nopen scoped BigOperators",
+      "R": "theorem exercise_3_5 : ¬ ∃ x y : ℤ, 7*x^3 + 2 = y^3",
+      "C": "theorem dummy {x y : ℤ} : 7 * x ^ 3 + 2 ≠ y ^ 3",
+      "id": "V0003"
+    },
+    {
+      "row": 4,
+      "exercise": "Dummit-Foote|exercise_7_3_37",
+      "gold": "incorrect",
+      "english": "An ideal $N$ is called nilpotent if $N^{n}$ is the zero ideal for some $n \\geq 1$. Prove that the ideal $p \\mathbb{Z} / p^{m} \\mathbb{Z}$ is a nilpotent ideal in the ring $\\mathbb{Z} / p^{m} \\mathbb{Z}$.",
+      "header": "import Mathlib\nopen Fintype Subgroup Set Polynomial Ideal\nopen scoped BigOperators",
+      "R": "theorem exercise_7_3_37 {p m : ℕ} (hp : p.Prime) : IsNilpotent (span ({↑p} : Set $ ZMod $ p^m) : Ideal $ ZMod $ p^m)",
+      "C": "theorem dummy (R : Type u) [CommRing R] (I : Ideal R) (e : ℕ) (h : (I ^ e) = ⊥) : IsNilpotent I",
+      "id": "V0004"
+    },
+    {
+      "row": 5,
+      "exercise": "Munkres|exercise_33_8",
+      "gold": "incorrect",
+      "english": "Let $X$ be completely regular, let $A$ and $B$ be disjoint closed subsets of $X$. Show that if $A$ is compact, there is a continuous function $f \\colon X \\rightarrow [0, 1]$ such that $f(A) = \\{0\\}$ and $f(B) = \\{1\\}$.",
+      "header": "import Mathlib\nopen Filter Set TopologicalSpace\nopen scoped Topology",
+      "R": "theorem exercise_33_8 (X : Type*) [TopologicalSpace X] [CompletelyRegularSpace X] (A B : Set X) (hA : IsClosed A) (hB : IsClosed B) (hAB : Disjoint A B) (hAc : IsCompact A) : ∃ (f : X → Icc 0 1), Continuous f ∧ f '' A = {0} ∧ f '' B = {1}",
+      "C": "theorem dummy {X : Type*} [TopologicalSpace X] [T2Space X] [CompactSpace X] {A B : Set X} (hAB : Disjoint A B) (hA : IsClosed A) (hB : IsClosed B) : ∃ (f : C(X, ℝ)), (∀ x ∈ A, f x = 0) ∧ (∀ x ∈ B, f x = 1)",
+      "id": "V0005"
+    },
+    {
+      "row": 6,
+      "exercise": "Munkres|exercise_18_8b",
+      "gold": "incorrect",
+      "english": "Let $Y$ be an ordered set in the order topology. Let $f, g: X \\rightarrow Y$ be continuous. Let $h: X \\rightarrow Y$ be the function $h(x)=\\min \\{f(x), g(x)\\}.$ Show that $h$ is continuous.",
+      "header": "import Mathlib\nopen Filter Set TopologicalSpace\nopen scoped Topology",
+      "R": "theorem exercise_18_8b {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [LinearOrder Y] [OrderTopology Y] {f g : X → Y} (hf : Continuous f) (hg : Continuous g) : Continuous (λ x => min (f x) (g x))",
+      "C": "theorem dummy (Y : Type*) [LinearOrder Y] [TopologicalSpace Y] [OrderTopology Y] {X : Type*} [TopologicalSpace X] [Preorder X] {f g : X → Y} (hf : Continuous f) (hg : Continuous g) : Continuous (λ x => min (f x) (g x))",
+      "id": "V0006"
+    },
+    {
+      "row": 8,
+      "exercise": "Artin|exercise_3_5_6",
+      "gold": "faithful",
+      "english": "Let $V$ be a vector space which is spanned by a countably infinite set. Prove that every linearly independent subset of $V$ is finite or countably infinite.",
+      "header": "import Mathlib\nopen Function Fintype Subgroup Ideal Polynomial Submodule Zsqrtd\nopen scoped BigOperators",
+      "R": "theorem exercise_3_5_6 {K V : Type*} [Field K] [AddCommGroup V] [Module K V] {S : Set V} (hS : Set.Countable S) (hS1 : span K S = ⊤) {ι : Type*} (R : ι → V) (hR : LinearIndependent K R) : Countable ι",
+      "C": "theorem dummy {V : Type*} [AddCommGroup V] [Module ℝ V] {S : Set V} (hS : Set.Countable S) (hS_span : Submodule.span ℝ S = ⊤) : ∀ T : Set V, LinearIndependent ℝ (Subtype.val : T → V) → T.Finite ∨ Set.Countable T",
+      "id": "V0008"
+    },
+    {
+      "row": 9,
+      "exercise": "Dummit-Foote|exercise_3_4_5a",
+      "gold": "incorrect",
+      "english": "Prove that subgroups of a solvable group are solvable.",
+      "header": "import Mathlib\nopen Fintype Subgroup Set Polynomial Ideal\nopen scoped BigOperators",
+      "R": "theorem exercise_3_4_5a {G : Type*} [Group G] (H : Subgroup G) [IsSolvable G] : IsSolvable H",
+      "C": "theorem dummy {G : Type _} [Group G] (H : Subgroup G) [IsSolvable H] : IsSolvable G",
+      "id": "V0009"
+    },
+    {
+      "row": 10,
+      "exercise": "Rudin|exercise_4_8b",
+      "gold": "incorrect",
+      "english": "Let $E$ be a bounded set in $R^{1}$. Prove that there exists a real function $f$ such that $f$ is uniformly continuous and is not bounded on $E$.",
+      "header": "import Mathlib\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators",
+      "R": "theorem exercise_4_8b (E : Set ℝ) (h : Bornology.IsBounded E) : ∃ f : ℝ → ℝ, UniformContinuousOn f E ∧ ¬ Bornology.IsBounded (Set.image f E)",
+      "C": "theorem dummy [EMetricSpace ℝ] {E : Set ℝ} : ∃ (f : ℝ → ℝ), UniformContinuous f ∧ ¬BddAbove (f '' E)",
+      "id": "V0010"
+    },
+    {
+      "row": 11,
+      "exercise": "Shakarchi|exercise_1_13c",
+      "gold": "incorrect",
+      "english": "Suppose that $f$ is holomorphic in an open set $\\Omega$. Prove that if $|f|$ is constant, then $f$ is constant.",
+      "header": "import Mathlib\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology",
+      "R": "theorem exercise_1_13c {f : ℂ → ℂ} (Ω : Set ℂ) (a b : Ω) (h : IsOpen Ω) (hf : DifferentiableOn ℂ f Ω) (hc : ∃ (c : ℝ), ∀ z ∈ Ω, abs (f z) = c) : f a = f b",
+      "C": "theorem dummy (f : ℂ → ℂ) {s : Set ℂ} (hs : IsOpen s) (hf : AnalyticOn ℂ f s) : (∀ z ∈ s, abs (f z) = c) → (∀ z ∈ s, f z = c)",
+      "id": "V0011"
+    },
+    {
+      "row": 12,
+      "exercise": "Munkres|exercise_32_2b",
+      "gold": "incorrect",
+      "english": "Show that if $\\prod X_\\alpha$ is regular, then so is $X_\\alpha$. Assume that each $X_\\alpha$ is nonempty.",
+      "header": "import Mathlib\nopen Filter Set TopologicalSpace\nopen scoped Topology",
+      "R": "theorem exercise_32_2b {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)] (h : ∀ i, Nonempty (X i)) (h2 : RegularSpace (Π i, X i)) : ∀ i, RegularSpace (X i)",
+      "C": "theorem dummy [∀ α, Nonempty (X α)] (h : IsRegular (∀ a, X a)) (a : α) : IsRegular (X a)",
+      "id": "V0012"
+    },
+    {
+      "row": 13,
+      "exercise": "Rudin|exercise_3_22",
+      "gold": "faithful",
+      "english": "Suppose $X$ is a nonempty complete metric space, and $\\left\\{G_{n}\\right\\}$ is a sequence of dense open sets of $X$. Prove Baire's theorem, namely, that $\\bigcap_{1}^{\\infty} G_{n}$ is not empty.",
+      "header": "import Mathlib\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators",
+      "R": "theorem exercise_3_22 (X : Type*) [MetricSpace X] [CompleteSpace X] [Nonempty X] (G : ℕ → Set X) (hG : ∀ n, IsOpen (G n) ∧ Dense (G n)) : ∃ x, ∀ n, x ∈ G n",
+      "C": "theorem dummy {X : Type u} [MetricSpace X] (hX : Nonempty X) [CompleteSpace X] (G : ℕ → Set X) (hG₁ : ∀ n, Dense (G n)) (hG₂ : ∀ n, IsOpen (G n)) : (⋂ n, G n).Nonempty",
+      "id": "V0013"
+    },
+    {
+      "row": 14,
+      "exercise": "Rudin|exercise_3_20",
+      "gold": "incorrect",
+      "english": "Suppose $\\left\\{p_{n}\\right\\}$ is a Cauchy sequence in a metric space $X$, and some sequence $\\left\\{p_{n l}\\right\\}$ converges to a point $p \\in X$. Prove that the full sequence $\\left\\{p_{n}\\right\\}$ converges to $p$.",
+      "header": "import Mathlib\nopen Topology Filter Real Complex TopologicalSpace Finset\nopen scoped BigOperators",
+      "R": "theorem exercise_3_20 {X : Type*} [MetricSpace X] (p : ℕ → X) (l : ℕ+) (r : X) (hp : CauchySeq p) (hpl : Tendsto (λ n => p (l * n)) atTop (𝓝 r)) : Tendsto p atTop (𝓝 r)",
+      "C": "theorem dummy {X : Type*} [MetricSpace X] {l : Filter ℕ} {p : ℕ → X} {p_l : ℕ → X} {x : X} (hp_lx : Tendsto p_l l (𝓝 x)) : CauchySeq p → Tendsto p l (𝓝 x)",
+      "id": "V0014"
+    },
+    {
+      "row": 16,
+      "exercise": "Dummit-Foote|exercise_9_4_2d",
+      "gold": "incorrect",
+      "english": "Prove that $\\frac{(x+2)^p-2^p}{x}$, where $p$ is an odd prime, is irreducible in $\\mathbb{Z}[x]$.",
+      "header": "import Mathlib\nopen Fintype Subgroup Set Polynomial Ideal\nopen scoped BigOperators",
+      "R": "theorem exercise_9_4_2d {p : ℕ} (hp : p.Prime ∧ p > 2) {f : Polynomial ℤ} (hf : f = (X + 2)^p): Irreducible (∑ n in (f.support \\ {0}), (f.coeff n : Polynomial ℤ) * X ^ (n-1) : Polynomial ℤ)",
+      "C": "theorem dummy {p : ℕ} (hp : Nat.Prime p) (f : Polynomial ℤ) : f = Polynomial.C (2 : ℤ) ^ p - 2 ^ p → ∀ (g : Polynomial ℤ), g ∣ f → g = Polynomial.C 1 ∨ g = f",
+      "id": "V0016"
+    },
+    {
+      "row": 17,
+      "exercise": "Putnam|exercise_2000_a2",
+      "gold": "incorrect",
+      "english": "Prove that there exist infinitely many integers $n$ such that $n, n+1, n+2$ are each the sum of the squares of two integers.",
+      "header": "import Mathlib\nopen scoped BigOperators",
+      "R": "theorem exercise_2000_a2 : ∀ N : ℕ, ∃ n : ℕ, n > N ∧ ∃ i : Fin 6 → ℕ, n = (i 0)^2 + (i 1)^2 ∧ n + 1 = (i 2)^2 + (i 3)^2 ∧ n + 2 = (i 4)^2 + (i 5)^2",
+      "C": "theorem dummy (n : ℕ) : ∃ m : ℕ, m > n ∧ ∃ (a b c : ℕ), m = a ^ 2 + b ^ 2 ∧ m + 1 = a ^ 2 + c ^ 2 ∧ m + 2 = b ^ 2 + c ^ 2",
+      "id": "V0017"
+    },
+    {
+      "row": 18,
+      "exercise": "Ireland-Rosen|exercise_1_27",
+      "gold": "faithful",
+      "english": "For all odd $n$ show that $8 \\mid n^{2}-1$.",
+      "header": "import Mathlib\nopen Real\nopen scoped BigOperators",
+      "R": "theorem exercise_1_27 {n : ℕ} (hn : Odd n) : 8 ∣ (n^2 - 1)",
+      "C": "theorem dummy {n : ℕ} (hn : Odd n) : 8 ∣ n^2 - 1",
+      "id": "V0018"
+    },
+    {
+      "row": 24,
+      "exercise": "Shakarchi|exercise_1_13a",
+      "gold": "faithful",
+      "english": "Suppose that $f$ is holomorphic in an open set $\\Omega$. Prove that if $\\text{Re}(f)$ is constant, then $f$ is constant.",
+      "header": "import Mathlib\nopen Complex Filter Function Metric Finset\nopen scoped BigOperators Topology",
+      "R": "theorem exercise_1_13a {f : ℂ → ℂ} (Ω : Set ℂ) (a b : Ω) (h : IsOpen Ω) (hf : DifferentiableOn ℂ f Ω) (hc : ∃ (c : ℝ), ∀ z ∈ Ω, (f z).re = c) : f a = f b",
+      "C": "theorem dummy {Ω : Set ℂ} (f : ℂ → ℂ) (hf : IsOpen Ω) (hf_holo : ∀ z ∈ Ω, DifferentiableAt ℂ f z) (h_re_const : ∃ c : ℝ, ∀ z ∈ Ω, (f z).re = c) : ∃ c : ℂ, ∀ z ∈ Ω, f z = c",
+      "id": "V0024"
+    },
+    {
+      "row": 28,
+      "exercise": "Munkres|exercise_32_2b",
+      "gold": "faithful",
+      "english": "Show that if $\\prod X_\\alpha$ is regular, then so is $X_\\alpha$. Assume that each $X_\\alpha$ is nonempty.",
+      "header": "import Mathlib\nopen Filter Set TopologicalSpace\nopen scoped Topology",
+      "R": "theorem exercise_32_2b {ι : Type*} {X : ι → Type*} [∀ i, TopologicalSpace (X i)] (h : ∀ i, Nonempty (X i)) (h2 : RegularSpace (Π i, X i)) : ∀ i, RegularSpace (X i)",
+      "C": "theorem dummy {ι : Type*} {X : ι → Type*} [Π i, TopologicalSpace (X i)] (h : RegularSpace (Π i, X i)) (hne : ∀ i, Nonempty (X i)) : ∀ i, RegularSpace (X i)",
+      "id": "V0028"
+    },
+    {
+      "row": 33,
+      "exercise": "Dummit-Foote|exercise_7_1_11",
+      "gold": "faithful",
+      "english": "Prove that if $R$ is an integral domain and $x^{2}=1$ for some $x \\in R$ then $x=\\pm 1$.",
+      "header": "import Mathlib\nopen Fintype Subgroup Set Polynomial Ideal\nopen scoped BigOperators",
+      "R": "theorem exercise_7_1_11 {R : Type*} [CommRing R] [IsDomain R] {x : R} (hx : x^2 = 1) : x = 1 ∨ x = -1",
+      "C": "theorem dummy {R : Type} [CommRing R] [IsDomain R] (x : R) (hx : x^2 = 1) : x = -1 ∨ x = 1",
+      "id": "V0033"
+    },
+    {
+      "row": 44,
+      "exercise": "Pugh|exercise_2_12a",
+      "gold": "faithful",
+      "english": "Let $(p_n)$ be a sequence and $f:\\mathbb{N}\\to\\mathbb{N}$. The sequence $(q_k)_{k\\in\\mathbb{N}}$ with $q_k=p_{f(k)}$ is called a rearrangement of $(p_n)$. Show that if $f$ is an injection, the limit of a sequence is unaffected by rearrangement.",
+      "header": "import Mathlib\nopen Filter Real Function\nopen scoped Topology",
+      "R": "theorem exercise_2_12a {α : Type*} [TopologicalSpace α] (f : ℕ → ℕ) (p : ℕ → α) (a : α) (hf : Injective f) (hp : Tendsto p atTop (𝓝 a)) : Tendsto (λ n => p (f n)) atTop (𝓝 a)",
+      "C": "theorem dummy {p : ℕ → ℝ} {f : ℕ → ℕ} (hf : Function.Injective f) (h : Tendsto p atTop (𝓝 a)) : Tendsto (fun k => p (f k)) atTop (𝓝 a)",
+      "id": "V0044"
+    },
+    {
+      "row": 45,
+      "exercise": "Artin|exercise_11_4_1b",
+      "gold": "faithful",
+      "english": "Prove that $x^3 + 6x + 12$ is irreducible in $\\mathbb{Q}$.",
+      "header": "import Mathlib\nopen Function Fintype Subgroup Ideal Polynomial Submodule Zsqrtd\nopen scoped BigOperators",
+      "R": "theorem exercise_11_4_1b : Irreducible (12 + 6 * X + X ^ 3 : Polynomial ℚ)",
+      "C": "theorem dummy : Irreducible (Polynomial.C (12 : ℚ) + Polynomial.C (6 : ℚ) * Polynomial.X + Polynomial.X ^ 3)",
+      "id": "V0045"
+    }
+  ]
+}

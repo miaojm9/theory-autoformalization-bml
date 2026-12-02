@@ -1,0 +1,120 @@
+{
+  "pairs": 20,
+  "inputs_elaborated": 0,
+  "faithful": {
+    "count": 10,
+    "all": {
+      "A": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 10
+      },
+      "B": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 10
+      },
+      "C": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 10
+      }
+    },
+    "baseline_misses": 0,
+    "additional": {
+      "B": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 0
+      },
+      "C": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 0
+      }
+    },
+    "from_timeouts": {
+      "B": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 0
+      },
+      "C": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 0
+      }
+    }
+  },
+  "incorrect": {
+    "count": 10,
+    "all": {
+      "A": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 10
+      },
+      "B": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 10
+      },
+      "C": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 10
+      }
+    },
+    "baseline_misses": 0,
+    "additional": {
+      "B": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 0
+      },
+      "C": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 0
+      }
+    },
+    "from_timeouts": {
+      "B": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 0
+      },
+      "C": {
+        "accepted": 0,
+        "tested": 0,
+        "eligible": 0
+      }
+    }
+  },
+  "overlap": {
+    "graph_only": [],
+    "ordinary_only": [],
+    "both": [],
+    "neither": [],
+    "unmeasured": []
+  },
+  "graph": {
+    "eligible": 0,
+    "reviewed": 0,
+    "seed": 0,
+    "candidates": 0,
+    "tested": 0,
+    "recovered": 0
+  },
+  "stage_counts": {
+    "A": {
+      "unavailable": 20
+    },
+    "B": {
+      "unavailable": 20
+    },
+    "C": {
+      "unavailable": 20
+    }
+  }
+}
